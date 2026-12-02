@@ -1361,3 +1361,32 @@ a:hover {
     display: none;
   }
 }
+
+
+/* Password reset flow */
+.auth-inline-link {
+  text-align: right;
+  margin-top: -6px;
+  font-size: 0.88rem;
+}
+.auth-inline-link a,
+.auth-footer a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.auth-inline-link a:hover,
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+.auth-message {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.alert-success {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}

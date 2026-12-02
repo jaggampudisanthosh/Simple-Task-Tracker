@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CheckSquare, Eye, EyeOff, Lock, Mail, ArrowRight, AlertCircle } from 'lucide-react';
 import { getApiErrorMessage } from '../api/axiosClient';
 import { useAuth } from '../context/useAuth';
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
 
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -86,6 +87,12 @@ export default function LoginPage() {
             <p>Sign in to access your Simple Task Tracker dashboard.</p>
           </div>
 
+          {location.state?.message && (
+            <div className="alert alert-success" role="status">
+              <span>{location.state.message}</span>
+            </div>
+          )}
+
           {error && (
             <div className="alert alert-error" role="alert">
               <AlertCircle size={18} />
@@ -138,6 +145,9 @@ export default function LoginPage() {
               </div>
             </div>
 
+            <p className="auth-inline-link">
+              <Link to="/forgot-password">Forgot password?</Link>
+            </p>
             <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
               {submitting ? (
                 <>

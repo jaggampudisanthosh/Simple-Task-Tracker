@@ -167,7 +167,7 @@ Open **http://localhost:5173** in your browser. Vite automatically proxies `/api
 | --- | --- | --- | --- |
 | `POST` | `/api/auth/register` | Register a new user & return JWT | Public |
 | `POST` | `/api/auth/login` | Authenticate user & return JWT | Public |
-| `GET` | `/api/auth/me` | Get logged-in user profile | Private |
+| `GET` | `/api/auth/me` | Get logged-in user profile | Private |\n| `POST` | `/api/auth/forgot-password` | Send a time-limited password reset link | Public |\n| `POST` | `/api/auth/reset-password` | Set a new password using a valid reset token | Public |
 
 ### Task Endpoints (Requires `Authorization: Bearer <token>`)
 
